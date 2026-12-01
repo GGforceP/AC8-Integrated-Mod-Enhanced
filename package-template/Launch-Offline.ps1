@@ -104,7 +104,7 @@ foreach($saveFile in $before){if((Get-AC8FileHash -LiteralPath (Join-Path $saveB
 foreach($migration in @(Invoke-AC8SettingsMigrations $data)){if($migration -eq 'war-default-2.5.0'){Write-Host 'SETTINGS: startup flight control is now WAR (default since 2.5). F4 switches to PEACE.'}}
 $mouseSettings=Read-MouseSettings (Join-Path $data 'MouseAim-Settings.ini')
 . (Join-Path $root 'Feature-Settings.ps1')
-$features=Read-FeatureSettings (Join-Path $data 'features.ini') (Read-AC8HotasWeaponStats (Join-Path $data 'hotas-weapon-stats.ini'))
+$features=Read-FeatureSettings (Join-Path $data 'features.ini') (Read-AC8HotasWeaponStats (Join-Path $data 'hotas-weapon-stats.ini')) (Read-AC8HotasAmmoScale (Join-Path $data 'hotas-ammo-scale.ini'))
 $readinessPattern=Get-FeatureReadinessPattern $features
 $features | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $results 'feature-selection.json') -Encoding UTF8
 $payload=Join-Path $root 'payload/Game/Binaries/Win64'
@@ -144,7 +144,7 @@ try {
  Write-Host $banner.Title
  Write-Host $banner.Keys
  Write-Host ('FEATURES: mouse flight; missile mode='+$features.MissileMode)
- if($features.HotasWeaponStats){Write-Host 'FEATURES: HOTAS lock-on range, reserve ammunition and damage'}
+ if($features.HotasWeaponStats){Write-Host ('FEATURES: HOTAS lock-on range, damage; reserve scale='+$features.HotasAmmoScale+'x')}
  $usableExtra=@($extraMods | Where-Object {!$_.Problem})
  if($extraMods.Count){Write-Host ('EXTRA UE4SS MODS (ue4ss-mods): '+$(if($usableExtra.Count){($usableExtra | ForEach-Object {$_.Name+' ['+$_.Kind+']'}) -join ', '}else{'none loaded'}))}
  foreach($skipped in @($extraMods | Where-Object {$_.Problem})){Write-Host ('  skipped '+$skipped.Name+': '+$skipped.Problem) -ForegroundColor Yellow}

@@ -61,10 +61,13 @@ Pass 'guidance/full are distinct even though both enable the missile module'
 $hotasPath=Join-Path $package 'hotas-weapon-stats.ini'
 if(Read-AC8HotasWeaponStats $hotasPath){throw 'HOTAS enabled on a fresh installation'}
 Expect-Code {Invoke-AC8GuiAction Start $package $game $steam 'full' -HotasWeaponStats $true} 'UNSAVED'
-$saved=Invoke-AC8GuiAction Save $package $game $steam 'none' -HotasWeaponStats $true
+$saved=Invoke-AC8GuiAction Save $package $game $steam 'none' -HotasWeaponStats $true -HotasAmmoScale 5
 if(!$saved.Success -or $saved.Message -notmatch 'HOTAS' -or !(Read-AC8HotasWeaponStats $hotasPath)){throw 'GUI did not persist HOTAS independently'}
 $null=Invoke-AC8GuiAction Save $package $game $steam 'guidance'
 if(!(Read-AC8HotasWeaponStats $hotasPath)){throw 'A mode-only save reset HOTAS'}
+$scalePath=Join-Path (Split-Path -Parent $hotasPath) 'hotas-ammo-scale.ini'
+if((Read-AC8HotasAmmoScale $scalePath) -ne 5){throw 'GUI did not preserve the saved reserve scale'}
+Expect-Code {Invoke-AC8GuiAction Start $package $game $steam 'guidance' -HotasWeaponStats $true -HotasAmmoScale 3} 'UNSAVED'
 Expect-Code {Invoke-AC8GuiAction Start $package $game $steam 'guidance' -HotasWeaponStats $false} 'UNSAVED'
 $null=Invoke-AC8GuiAction Save $package $game $steam 'guidance' -HotasWeaponStats $false
 if(Read-AC8HotasWeaponStats $hotasPath){throw 'Unchecking HOTAS was not saved'}

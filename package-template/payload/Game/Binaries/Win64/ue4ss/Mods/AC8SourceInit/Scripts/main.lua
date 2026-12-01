@@ -30,7 +30,7 @@ local function applyAt(reason)
  end
  local verified=result.baseVerified or result.verified
  local line='SOURCE_APPLIED mode='..(config.missile_mode or 'full')..' reason='..reason..' verified='..verified..' written='..result.written
- if config.hotas then line=line..' hotas_stats='..result.hotasStats..' hotas_ammo='..result.hotasAmmo end
+ if config.hotas then line=line..' hotas_stats='..result.hotasStats..' hotas_ammo='..result.hotasAmmo..' hotas_scale='..config.ammo_scale end
  log(line)
  if visuals then
   local ok,err=pcall(visuals.prepare)

@@ -1,5 +1,6 @@
 -- Initialization-only source override candidate. No UObject references survive apply().
 local core=require('patch_core')
+local config=require('config')
 local spec=require('selected_spec')
 local retention=require('source_retention')
 local ammo
@@ -46,7 +47,7 @@ function M.apply(restore)
   if ammo then
    operations={}
    for _,p in ipairs(spec.patches)do operations[#operations+1]=p end
-   ammoFields,pending=ammo.prepare(aircraftTables,objects,operations)
+   ammoFields,pending=ammo.prepare(aircraftTables,objects,operations,config.ammo_scale)
   end
   if restore then
    local reverse={}

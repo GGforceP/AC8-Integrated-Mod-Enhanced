@@ -1,8 +1,10 @@
-# AC8 Integrated Mod Enhanced v2.6.1
+# AC8 Integrated Mod Enhanced v2.6.2
 
-**Steam 1.01.002, Build 26002268. Offline single-player only.** v2.6.1 adds an optional HOTAS weapon preset. v2.6.0 ported the v2.5.2 flight input, camera and helmet-targeting hooks to this build. [v2.6.1 release notes](docs/RELEASE-v2.6.1.md) · [v2.6.0 release notes](docs/RELEASE-v2.6.0.md)
+**Steam 1.02.000, Build 26581806. Offline single-player only.** v2.6.2 updates native flight, camera and helmet-targeting compatibility and adds selectable HOTAS reserve ammunition scaling. [v2.6.2 release notes](docs/RELEASE-v2.6.2.md)
 
 Enable **HOTAS weapon stats** under the installation choices on the left of the launcher and save. It is off by default and takes effect on the next offline launch. The preset applies lock-on range, reserve ammunition and damage to player weapons. It works with all three installation modes. For example, 6AAM gets a 10 km lock-on range, twice the reserve and 200 direct damage. Actual missile reach still depends on speed and flight lifetime. [Modern Missile Mod by AquilaZGame](https://www.nexusmods.com/acecombat8wingsoftheve/mods/154?tab=description)
+
+With HOTAS enabled, choose **Default (v2.6.1), 2×, 3× or 5×**, then save for the next offline launch. The table shows the Default values. Higher settings multiply those reserve counts, including gun, MSL and 2AAM reserves. For example, 6AAM gets twice stock reserve on Default, or six times stock on 3×. Lock-on range, damage and loaded salvo size retain their existing settings.
 
 All 35 player-weapon entries in the supplied HOTAS preset are listed below, including three gun damage variants. Arrows show stock values on the pinned build and the HOTAS targets. Reserve multipliers apply to each aircraft and upgrade level, with separate single-rack and paired-rack counts.
 
@@ -46,7 +48,7 @@ On 2026-11-07, a live Build 26002268 inspection read all four special-weapon slo
 | Laser | TLS | — | ×10 / ×10 | 40 → 50 | — |
 | UAV | UAVT | — | ×15 / ×30 | — | — |
 
-A dash refers to the values of the selected installation mode. ECM, ESM, IEWS and UAVT receive reserve multipliers within this three-stat integration. MSL and 2AAM keep a ×1 reserve multiplier and receive the lock-on and direct-damage values listed above.
+A dash refers to the values of the selected installation mode. ECM, ESM, IEWS and UAVT receive reserve multipliers within this three-stat integration. MSL and 2AAM use a ×1 reserve multiplier on Default and receive the lock-on and direct-damage values listed above.
 
 The EMLB `LockonRange` entry is shown as the raw field value 100 → 250. Its unit and acquisition effect require a weapon-specific check.
 
@@ -153,9 +155,9 @@ Also included:
 
 [2.5.2 changes](docs/RELEASE-v2.5.2.md) · [2.5.1 changes](docs/RELEASE-v2.5.1.md) · [the installed app](docs/APP.md) · [2.4.2 changes](docs/RELEASE-v2.4.2.md) · [2.4.1 changes](docs/RELEASE-v2.4.1.md) · [2.4.0 changes (English summary at the end)](docs/RELEASE-v2.4.0.md).
 
-Close the game and launcher and run **AC8-Integrated-Setup-v2.6.1.exe**. Setup upgrades an existing v2.6.0 or v2.5.2 installation in place and retains player data and the Steam launch entry. The first Enhanced setup installs the fork’s update key. Later updates use this repository’s stable releases from main. [Downloads](https://github.com/GGforceP/AC8-Integrated-Mod-Enhanced/releases/latest)
+Close the game and launcher and run **AC8-Integrated-Setup-v2.6.2.exe**. Setup upgrades an existing v2.6.1, v2.6.0 or v2.5.2 installation in place and retains player data and the Steam launch entry. The first Enhanced setup installs the fork’s update key. Later updates use this repository’s stable releases from main. [Downloads](https://github.com/GGforceP/AC8-Integrated-Mod-Enhanced/releases/latest)
 
-For a portable installation, extract **AC8-Integrated-v2.6.1-share.zip** to a new folder outside the game, run AC8 Integrated.exe or Setup.cmd, and paste the generated Steam launch option.
+For a portable installation, extract **AC8-Integrated-v2.6.2-share.zip** to a new folder outside the game, run AC8 Integrated.exe or Setup.cmd, and paste the generated Steam launch option.
 
 A saved PEACE selection moves to WAR once with 2.5; switching back with F4 or `control_mode=0` is kept afterwards.
 

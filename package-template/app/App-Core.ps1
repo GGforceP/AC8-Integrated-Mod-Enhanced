@@ -288,6 +288,9 @@ function Repair-AC8PlayerSettings([string]$DataRoot,[string]$PackageRoot){
  if([IO.File]::Exists([IO.Path]::Combine($PackageRoot,'hotas-weapon-stats.ini'))){
   $checks+=@{Name='hotas-weapon-stats.ini';Label='HOTAS 武器数值';Read={param($p) $null=Read-AC8HotasWeaponStats $p}}
  }
+ if([IO.File]::Exists([IO.Path]::Combine($PackageRoot,'hotas-ammo-scale.ini'))){
+  $checks+=@{Name='hotas-ammo-scale.ini';Label='HOTAS 备弹倍率';Read={param($p) $null=Read-AC8HotasAmmoScale $p}}
+ }
  foreach($check in $checks){
   $path=[IO.Path]::Combine($DataRoot,$check.Name);$template=[IO.Path]::Combine($PackageRoot,$check.Name)
   if(![IO.File]::Exists($path)){[IO.File]::Copy($template,$path);$report+=[pscustomobject]@{Item=$check.Label;Status='fixed';Message=($check.Name+' 缺失，已恢复默认。')};continue}
@@ -326,6 +329,7 @@ function Initialize-AC8AppData([string]$InstallRoot,[string]$PackageRoot,[string
  $report=@()
  $settings=@('MouseAim-Settings.ini','Keybindings.ini','features.ini','game-path.txt','steam-path.txt')
  if([IO.File]::Exists([IO.Path]::Combine($PackageRoot,'hotas-weapon-stats.ini'))){$settings+='hotas-weapon-stats.ini'}
+ if([IO.File]::Exists([IO.Path]::Combine($PackageRoot,'hotas-ammo-scale.ini'))){$settings+='hotas-ammo-scale.ini'}
  foreach($name in $settings){
   $target=[IO.Path]::Combine($data,$name);if([IO.File]::Exists($target)){continue}
   $source=[IO.Path]::Combine($PackageRoot,$name)

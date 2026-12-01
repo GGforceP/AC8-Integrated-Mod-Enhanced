@@ -29,7 +29,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests/Test-Features.ps1
 | `tests/` | Lua回归与安装选项测试 |
 | `runtime-dependencies.json` | 固定运行库路径、长度、SHA256 |
 
-Enhanced v2.6.0 对应 Steam Build 26002268。游戏 EXE 的 SHA-256 在 `version.json`，打包后由 `package-info.json` 提供给三条启动路径。原生入口的 PE 标识和 RVA 记录在 `native/src/game_build.h`。飞控算法沿用上游 v2.5.2。
+Enhanced v2.6.2 对应 Steam Build 26581806。游戏 EXE 的 SHA-256 在 `version.json`，打包后由 `package-info.json` 提供给三条启动路径。原生入口的 PE 标识和 RVA 记录在 `native/src/game_build.h`。飞控算法沿用上游 v2.5.2。
 
 ## 生成可运行ZIP
 

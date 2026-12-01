@@ -7,7 +7,7 @@ function Get-AC8GuiSavedPath([string]$Root,[string]$Name){
  if(Test-Path -LiteralPath $path -PathType Leaf){$text=Get-Content -LiteralPath $path -Raw -Encoding UTF8;if($null -ne $text){return $text.Trim()}}
  return ''
 }
-function Save-AC8GuiSettings([string]$Root,[string]$GameRoot,[string]$Steam,[ValidateSet('guidance','full','none')][string]$MissileMode,[Nullable[bool]]$HotasWeaponStats){
+function Save-AC8GuiSettings([string]$Root,[string]$GameRoot,[string]$Steam,[ValidateSet('guidance','full','none')][string]$MissileMode,[Nullable[bool]]$HotasWeaponStats,[ValidateSet(0,1,2,3,5)][int]$HotasAmmoScale=0){
  $option='"'+(Get-AC8SteamEntry $Root)+'" %command%'
  $data=Get-AC8DataRoot $Root
  $values=[ordered]@{
@@ -17,6 +17,7 @@ function Save-AC8GuiSettings([string]$Root,[string]$GameRoot,[string]$Steam,[Val
   'Steam-Launch-Option.txt'=$option
  }
  if($null -ne $HotasWeaponStats){$values['hotas-weapon-stats.ini']='enabled='+[int]$HotasWeaponStats}
+ if($HotasAmmoScale){$values['hotas-ammo-scale.ini']='scale='+$HotasAmmoScale}
  $original=@{};$temporary=@{}
  try {
   foreach($name in $values.Keys){
@@ -38,7 +39,7 @@ function Save-AC8GuiSettings([string]$Root,[string]$GameRoot,[string]$Steam,[Val
  return $option
 }
 function Invoke-AC8GuiAction {
- param([ValidateSet('Discover','Check','Save','Start','Recover','UpdateCheck','UpdateAuto')][string]$Action,[string]$Root,[string]$GamePath,[string]$SteamPath,[ValidateSet('guidance','full','none')][string]$MissileMode,[bool]$ConfirmRecovery=$false,[Nullable[bool]]$HotasWeaponStats)
+ param([ValidateSet('Discover','Check','Save','Start','Recover','UpdateCheck','UpdateAuto')][string]$Action,[string]$Root,[string]$GamePath,[string]$SteamPath,[ValidateSet('guidance','full','none')][string]$MissileMode,[bool]$ConfirmRecovery=$false,[Nullable[bool]]$HotasWeaponStats,[ValidateSet(0,1,2,3,5)][int]$HotasAmmoScale=0)
  if($Action -in @('UpdateCheck','UpdateAuto')){return Invoke-AC8GuiUpdateCheck $Root ($Action -eq 'UpdateAuto')}
  if($Action -eq 'Discover'){
   $found=Find-AC8Installations -GamePath $GamePath -SteamPath $SteamPath
@@ -86,15 +87,19 @@ function Invoke-AC8GuiAction {
  if($Action -eq 'Save'){
   Assert-AC8WriteAccess (Get-AC8DataRoot $Root)
   Assert-AC8WriteAccess (Join-Path $game 'Game/Binaries/Win64')
-  $option=Save-AC8GuiSettings $Root $game $steam $MissileMode $HotasWeaponStats
+  $option=Save-AC8GuiSettings $Root $game $steam $MissileMode $HotasWeaponStats $HotasAmmoScale
   $label=Get-AC8GuiModeLabel $MissileMode
-  if($HotasWeaponStats){$label+=' + HOTAS 武器数值'}
+  if($HotasWeaponStats){
+  $scale=Read-AC8HotasAmmoScale (Join-Path (Get-AC8DataRoot $Root) 'hotas-ammo-scale.ini')
+  $label+=' + HOTAS 武器数值（备弹 '+$scale+'×）'
+ }
   return [pscustomobject]@{Success=$true;Title='设置已保存';Message=('已保存：'+$label+'。下次启动生效。首次设置或移动整合包后，请复制启动选项到 Steam。');GameRoot=$game;Option=$option}
  }
  $savedGame=Get-AC8GuiSavedPath $Root 'game-path.txt';$savedSteam=Get-AC8GuiSavedPath $Root 'steam-path.txt'
  $savedFeatures=Read-FeatureSettings (Join-Path (Get-AC8DataRoot $Root) 'features.ini')
  $unsavedHotas=$null -ne $HotasWeaponStats -and (Read-AC8HotasWeaponStats (Join-Path (Get-AC8DataRoot $Root) 'hotas-weapon-stats.ini')) -ne $HotasWeaponStats
- if($savedGame -ne $game -or $savedSteam -ne $steam -or $savedFeatures.MissileMode -ne $MissileMode -or $unsavedHotas){Stop-AC8Problem 'UNSAVED' '当前选择尚未保存。' '先点击“保存设置”，再启动游戏。'}
+ $unsavedScale=$HotasWeaponStats -and $HotasAmmoScale -and (Read-AC8HotasAmmoScale (Join-Path (Get-AC8DataRoot $Root) 'hotas-ammo-scale.ini')) -ne $HotasAmmoScale
+ if($savedGame -ne $game -or $savedSteam -ne $steam -or $savedFeatures.MissileMode -ne $MissileMode -or $unsavedHotas -or $unsavedScale){Stop-AC8Problem 'UNSAVED' '当前选择尚未保存。' '先点击“保存设置”，再启动游戏。'}
  & (Join-Path $Root 'Launch-AC8-via-Steam.ps1')
  return [pscustomobject]@{Success=$true;Title='已发送启动请求';Message='Steam 将执行云同步并启动游戏。是否成功进入游戏，请以 Steam 和游戏窗口为准；保留启动控制台以便退出后清理。';GameRoot=$game;Option=$null}
 }

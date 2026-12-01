@@ -3,7 +3,12 @@
  if([IO.File]::ReadAllText($Path).Trim() -notmatch '^enabled=([01])$'){throw 'Invalid HOTAS setting. Use enabled=0 or enabled=1.'}
  return $Matches[1] -eq '1'
 }
-function Read-FeatureSettings([string]$Path,[bool]$HotasWeaponStats=$false) {
+function Read-AC8HotasAmmoScale([string]$Path) {
+ if(!(Test-Path -LiteralPath $Path)){return 1}
+ if([IO.File]::ReadAllText($Path).Trim() -notmatch '^scale=([1235])$'){throw 'Invalid HOTAS reserve scale. Use scale=1, 2, 3 or 5.'}
+ return [int]$Matches[1]
+}
+function Read-FeatureSettings([string]$Path,[bool]$HotasWeaponStats=$false,[ValidateSet(1,2,3,5)][int]$HotasAmmoScale=1) {
  $mode='full';$seen=$false
  if(Test-Path -LiteralPath $Path){
   foreach($line in Get-Content -LiteralPath $Path){
@@ -16,7 +21,7 @@ function Read-FeatureSettings([string]$Path,[bool]$HotasWeaponStats=$false) {
   }
  }
  $count=switch($mode){'guidance'{32} 'full'{375} 'none'{0}}
- return [pscustomobject]@{MissileMode=$mode;MissileEnhancement=($mode -ne 'none');ExpectedFields=$count;HotasWeaponStats=$HotasWeaponStats}
+ return [pscustomobject]@{MissileMode=$mode;MissileEnhancement=($mode -ne 'none');ExpectedFields=$count;HotasWeaponStats=$HotasWeaponStats;HotasAmmoScale=$HotasAmmoScale}
 }
 function Get-AC8ExtraModNameProblem([string]$Name) {
  # Folder names usable as UE4SS mod names (mods.txt), not taken by this package's own components.
@@ -61,7 +66,7 @@ function Install-SelectedUE4SS([string]$PayloadRoot,[string]$Destination,$Featur
  if($Features.MissileEnhancement -or $Features.HotasWeaponStats){
   Copy-Item -LiteralPath (Join-Path $source 'Mods/AC8SourceInit') -Destination $mods -Recurse
   $selection="return '"+$Features.MissileMode+"'"
-  if($Features.HotasWeaponStats){$selection="return {mode='"+$Features.MissileMode+"',hotas=true}"}
+  if($Features.HotasWeaponStats){$selection="return {mode='"+$Features.MissileMode+"',hotas=true,ammo_scale="+$Features.HotasAmmoScale+"}"}
   Set-Content -LiteralPath (Join-Path $mods 'AC8SourceInit/Scripts/installation_mode.lua') -Value $selection -Encoding ASCII
  }
  $lines=@('AC8MouseAim : 1')
@@ -74,7 +79,7 @@ function Install-SelectedUE4SS([string]$PayloadRoot,[string]$Destination,$Featur
  Set-Content -LiteralPath (Join-Path $mods 'mods.txt') -Value $lines -Encoding ASCII
 }
 function Get-FeatureReadinessPattern($Features) {
- if($Features.HotasWeaponStats){return '\[AC8SourceInit\].*SOURCE_APPLIED mode='+$Features.MissileMode+'\b.*verified='+$Features.ExpectedFields+'\b.*hotas_stats=[1-9]\d* hotas_ammo=[1-9]\d*\b'}
+ if($Features.HotasWeaponStats){return '\[AC8SourceInit\].*SOURCE_APPLIED mode='+$Features.MissileMode+'\b.*verified='+$Features.ExpectedFields+'\b.*hotas_stats=[1-9]\d* hotas_ammo=[1-9]\d*\b hotas_scale='+$Features.HotasAmmoScale+'\b'}
  if($Features.MissileEnhancement){return '\[AC8SourceInit\].*SOURCE_APPLIED mode='+$Features.MissileMode+'\b.*verified='+$Features.ExpectedFields+'\b'}
  return '\[AC8MouseAim\].*Loaded\.'
 }

@@ -34,7 +34,8 @@ local function levelAdapter(levels,index,slot)
     })
 end
 
-function M.prepare(tables,objects,operations)
+function M.prepare(tables,objects,operations,scale)
+    scale=scale or 1
     local pending={}
     local count=0
     local function add(row,adapter,field,multiplier)
@@ -47,7 +48,8 @@ function M.prepare(tables,objects,operations)
             before=current
             pending[key]=before
         end
-        local after=math.floor(before*multiplier+0.5)
+        local after=math.floor(before*multiplier+0.5)*scale
+        assert(after<=2147483647,'Reserve ammunition exceeds the game integer limit '..key)
         objects[row]=adapter
         operations[#operations+1]={row=row,field=field,before=before,after=after}
         count=count+1
@@ -62,10 +64,16 @@ function M.prepare(tables,objects,operations)
             local size=levels:GetArrayNum()
             assert(size>=1 and size<=200,'Unexpected aircraft level count: '..entry.name)
             local slots={}
-            for slot=1,4 do slots[slot]=spec.specialAmmo[data['SpWeaponID'..slot]] end
+            for slot=1,4 do
+            local weaponId=data['SpWeaponID'..slot]
+            slots[slot]=spec.specialAmmo[weaponId]
+            if scale>1 and weaponId==3 then slots[slot]={1,1} end -- 2AAM retains stock reserve in the baseline.
+        end
             for index=1,size do
                 local key=entry.name..':'..tostring(rowKey)..':'..index
-                add(key,levelAdapter(levels,index),'GunLoadCount',spec.gunAmmo)
+                local level=levelAdapter(levels,index)
+                add(key,level,'GunLoadCount',spec.gunAmmo)
+                if scale>1 then add(key,level,'MainWeaponLoadCount',1) end
                 for slot=1,4 do
                     local multipliers=slots[slot]
                     if multipliers then

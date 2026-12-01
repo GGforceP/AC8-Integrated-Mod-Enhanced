@@ -31,17 +31,25 @@ foreach($mode in @('none','guidance','full')){
 $hotasPath=Join-Path $tempRoot 'hotas-weapon-stats.ini'
 if(Read-AC8HotasWeaponStats $hotasPath){throw 'Existing installations must default to HOTAS off'}
 Set-Content -LiteralPath $hotasPath -Value 'enabled=1' -Encoding ASCII
+$scalePath=Join-Path $tempRoot 'hotas-ammo-scale.ini'
+if((Read-AC8HotasAmmoScale $scalePath) -ne 1){throw 'Legacy installations must default to the existing reserve counts'}
+foreach($scale in 1,2,3,5){
+ Set-Content -LiteralPath $scalePath -Value ('scale='+$scale) -Encoding ASCII
+ if((Read-AC8HotasAmmoScale $scalePath) -ne $scale){throw 'Valid HOTAS reserve scale did not round-trip'}
+}
+Set-Content -LiteralPath $scalePath -Value 'scale=4' -Encoding ASCII
+$caught=$false;try{$null=Read-AC8HotasAmmoScale $scalePath}catch{$caught=$true};if(!$caught){throw 'Invalid HOTAS reserve scale accepted'}
 foreach($mode in 'none','guidance','full'){
  $cfg=Join-Path $tempRoot "features-$mode.ini"
- $selection=Read-FeatureSettings $cfg (Read-AC8HotasWeaponStats $hotasPath)
+ $selection=Read-FeatureSettings $cfg (Read-AC8HotasWeaponStats $hotasPath) 3
  $dest=Join-Path $tempRoot "hotas-$mode"
  New-Item -ItemType Directory -Path $dest | Out-Null
  Install-SelectedUE4SS $source $dest $selection
  $lua=Get-Content -LiteralPath (Join-Path $dest 'Mods/AC8SourceInit/Scripts/installation_mode.lua') -Raw
- if($lua.Trim() -cne "return {mode='$mode',hotas=true}"){throw 'HOTAS option lost while staging'}
+ if($lua.Trim() -cne "return {mode='$mode',hotas=true,ammo_scale=3}"){throw 'HOTAS option lost while staging'}
  $pattern=Get-FeatureReadinessPattern $selection
  $base="[AC8SourceInit] SOURCE_APPLIED mode=$mode reason=test verified=$($selection.ExpectedFields) written=8000"
- if($base -match $pattern -or "$base hotas_stats=130 hotas_ammo=0" -match $pattern -or "$base hotas_stats=130 hotas_ammo=7681" -notmatch $pattern){
+ if($base -match $pattern -or "$base hotas_stats=130 hotas_ammo=0" -match $pattern -or "$base hotas_stats=130 hotas_ammo=7681 hotas_scale=1" -match $pattern -or "$base hotas_stats=130 hotas_ammo=7681 hotas_scale=3" -notmatch $pattern){
   throw 'HOTAS readiness did not require both field groups'
  }
 }

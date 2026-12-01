@@ -1,3 +1,8 @@
+## 2.6.2
+
+- 适配 Steam 1.02.000（Build 26581806）的鼠标飞控、相机和头盔瞄准。
+- 启用 HOTAS 后可选择默认、2×、3×、5× 备弹。旧设置沿用默认档，启动器重开会读回已保存的开关和档位。
+
 ## 2.6.1
 
 - Added an opt-in HOTAS preset for player weapon lock-on range, reserve ammunition and damage.
