@@ -1,10 +1,10 @@
 {
-  "version": "2.6.2",
+  "version": "2.6.3",
   "status": "release",
-  "game_build": "26581806",
-  "game_sha256": "388CF1CD0E9EF5C4ED3D447451C3E203DC3BF93AABB93E23948C1D5DF0AE608F",
+  "game_build": "27079173",
+  "game_sha256": "88BD981083B34E13BE817815C8F708E284FBDF2CA66E2E881DE3DF20362D51D1",
   "steam_app_id": 2288340,
-  "native_controller_version": "2.6.2 (WAR 13.8)",
+  "native_controller_version": "2.6.3 (WAR 13.8)",
   "functional_baseline": "2.5.2",
   "release_approved": true,
   "control_modes": {

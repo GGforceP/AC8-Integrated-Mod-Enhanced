@@ -29,7 +29,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests/Test-Features.ps1
 | `tests/` | Lua回归与安装选项测试 |
 | `runtime-dependencies.json` | 固定运行库路径、长度、SHA256 |
 
-Enhanced v2.6.2 对应 Steam Build 26581806。游戏 EXE 的 SHA-256 在 `version.json`，打包后由 `package-info.json` 提供给三条启动路径。原生入口的 PE 标识和 RVA 记录在 `native/src/game_build.h`。飞控算法沿用上游 v2.5.2。
+Enhanced v2.6.3 对应 Steam Build 27079173。游戏 EXE 的 SHA-256 在 `version.json`，打包后由 `package-info.json` 提供给三条启动路径。原生入口的 PE 标识和 RVA 记录在 `native/src/game_build.h`。飞控算法沿用上游 v2.5.2。
 
 ## 生成可运行ZIP
 
@@ -51,8 +51,8 @@ python scripts/build-package.py --runtime-root "D:\Mods\AC8-Integrated-v2.5.2-sh
 # 一次性：生成更新签名密钥。私钥加密保存在仓库之外（只有当前 Windows 用户能解密），公钥写入 package-template/app/update-key.xml。
 powershell -File scripts/new-update-key.ps1 -PrivateKeyPath "<仓库之外>\ac8-update-signing.key"
 # 每次发布：为 share.zip 生成签名的 update-manifest.json(.sig)，并用 IExpress 生成安装程序。
-powershell -File scripts/sign-release.ps1 -Zip dist\AC8-Integrated-v2.6.0-share.zip -PrivateKeyPath "<…>\ac8-update-signing.key"
-powershell -File scripts/build-setup.ps1 -Zip dist\AC8-Integrated-v2.6.0-share.zip
+powershell -File scripts/sign-release.ps1 -Zip dist\AC8-Integrated-v2.6.3-share.zip -PrivateKeyPath "<…>\ac8-update-signing.key"
+powershell -File scripts/build-setup.ps1 -Zip dist\AC8-Integrated-v2.6.3-share.zip
 ```
 
 启动器从 main 的 `updates/stable.txt` 读取稳定版标签。安装版按标签下载 `update-manifest.json` 和 `.sig`，用包内公钥校验签名，再核对清单通道、zip 的大小、SHA-256 和 `FILES.sha256`。签名脚本会用 zip 内的公钥复核，公私钥不匹配时拒绝生成。发布新版时，先上传资产并发布 Release，再将 main 的稳定版标签推进到新版。安装版的实现见 `package-template/app/App-Core.ps1`，测试见 `tests/Test-App.ps1`。

@@ -2,7 +2,7 @@
   "deploymentAllowed": true,
   "candidateOnly": false,
   "releaseAccepted": true,
-  "scope": "Steam 1.02.000 Build 26581806. Offline Su-47 Mission 007 activated mouse flight and the native camera. Full + HOTAS 3x passed startup and mission readback: 375 base fields, 130 HOTAS fields and 9106 ammo fields. Default, 2x, 3x and 5x covered by regression tests.",
-  "nativeControllerVersion": "2.6.2",
-  "gameBuild": "26581806"
+  "scope": "Steam Build 27079173. Offline Mission 018: mouse flight and native camera active on F-15E, helmet selection hook registered. Full + HOTAS 5x verified 375 base, 130 weapon and 9106 reserve fields at startup and mission initialization, with zero repeat writes on mission load.",
+  "nativeControllerVersion": "2.6.3",
+  "gameBuild": "27079173"
 }

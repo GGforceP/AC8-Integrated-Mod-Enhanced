@@ -1,12 +1,12 @@
-# AC8 Integrated Mod Enhanced v2.6.2
+# AC8 Integrated Mod Enhanced v2.6.3
 
-**Steam 1.02.000, Build 26581806. Offline single-player only.** v2.6.2 updates native flight, camera and helmet-targeting compatibility and adds selectable HOTAS reserve ammunition scaling. [v2.6.2 release notes](docs/RELEASE-v2.6.2.md)
+**Steam Build 27079173. Offline single-player only.** v2.6.3 updates native flight, camera and helmet-targeting compatibility and retains all four HOTAS reserve settings. [v2.6.3 release notes](docs/RELEASE-v2.6.3.md)
 
 Enable **HOTAS weapon stats** under the installation choices on the left of the launcher and save. It is off by default and takes effect on the next offline launch. The preset applies lock-on range, reserve ammunition and damage to player weapons. It works with all three installation modes. For example, 6AAM gets a 10 km lock-on range, twice the reserve and 200 direct damage. Actual missile reach still depends on speed and flight lifetime. [Modern Missile Mod by AquilaZGame](https://www.nexusmods.com/acecombat8wingsoftheve/mods/154?tab=description)
 
 With HOTAS enabled, choose **Default (v2.6.1), 2×, 3× or 5×**, then save for the next offline launch. The table shows the Default values. Higher settings multiply those reserve counts, including gun, MSL and 2AAM reserves. For example, 6AAM gets twice stock reserve on Default, or six times stock on 3×. Lock-on range, damage and loaded salvo size retain their existing settings.
 
-All 35 player-weapon entries in the supplied HOTAS preset are listed below, including three gun damage variants. Arrows show stock values on the pinned build and the HOTAS targets. Reserve multipliers apply to each aircraft and upgrade level, with separate single-rack and paired-rack counts.
+All 35 player-weapon entries in the supplied HOTAS preset are listed below, including three gun damage variants. Arrows show expected stock values and the HOTAS targets. Reserve multipliers apply to each aircraft and upgrade level, with separate single-rack and paired-rack counts.
 
 On 2026-11-07, a live Build 26002268 inspection read all four special-weapon slots in 36 player-aircraft parameter tables, including mission-specific entries and variants. All 31 special-weapon IDs were covered by HOTAS; the standard missile and three gun variants account for the remaining four entries above. No wholly unchanged weapon entry was found within this scope. Independent readback also verified 126 weapon fields and four difficulty fields, with reserve inspection covering all 31 levels per table. [Coverage evidence and limits](docs/WEAPON-COVERAGE-26002268.md)
 
@@ -155,9 +155,9 @@ Also included:
 
 [2.5.2 changes](docs/RELEASE-v2.5.2.md) · [2.5.1 changes](docs/RELEASE-v2.5.1.md) · [the installed app](docs/APP.md) · [2.4.2 changes](docs/RELEASE-v2.4.2.md) · [2.4.1 changes](docs/RELEASE-v2.4.1.md) · [2.4.0 changes (English summary at the end)](docs/RELEASE-v2.4.0.md).
 
-Close the game and launcher and run **AC8-Integrated-Setup-v2.6.2.exe**. Setup upgrades an existing v2.6.1, v2.6.0 or v2.5.2 installation in place and retains player data and the Steam launch entry. The first Enhanced setup installs the fork’s update key. Later updates use this repository’s stable releases from main. [Downloads](https://github.com/GGforceP/AC8-Integrated-Mod-Enhanced/releases/latest)
+Close the game and launcher and run **AC8-Integrated-Setup-v2.6.3.exe**. Setup upgrades an existing v2.6.2, v2.6.1, v2.6.0 or v2.5.2 installation in place and retains player data and the Steam launch entry. The first Enhanced setup installs the fork’s update key. Later updates use this repository’s stable releases from main. [Downloads](https://github.com/GGforceP/AC8-Integrated-Mod-Enhanced/releases/latest)
 
-For a portable installation, extract **AC8-Integrated-v2.6.2-share.zip** to a new folder outside the game, run AC8 Integrated.exe or Setup.cmd, and paste the generated Steam launch option.
+For a portable installation, extract **AC8-Integrated-v2.6.3-share.zip** to a new folder outside the game, run AC8 Integrated.exe or Setup.cmd, and paste the generated Steam launch option.
 
 A saved PEACE selection moves to WAR once with 2.5; switching back with F4 or `control_mode=0` is kept afterwards.
 
